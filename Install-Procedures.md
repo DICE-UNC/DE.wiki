@@ -4,15 +4,16 @@ Install procedures
 
 * Create an ansible user on all boxes, select a head node, generate ssh key, distribute public keys, needs sudo on all boxes
 * on ansible head node clone de-ansible into the ansible home dir 
-* in your cloned de-ansible repo, install ansible requirements: **$ ansible-galaxy install --force -r requirements.yaml**
+* X?in your cloned de-ansible repo, install ansible requirements: **$ ansible-galaxy install --force -r requirements.yaml**
 * create an ansible-vars dir under the ansible home dir to contain platform specific configs and inventories
-* install python prereqs on all boxes: **$ yum install curl python-httplib2 python-simplejson** (update: including this in bootstrap.yaml, see next command)
-* install prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K bootstrap.yaml**
-* install docker, pip, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
-* install java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
-* install timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
-* install condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a somewhat functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
-* verify cleared for launch: **$ ansible-playbook -i inventory -e @group_vars -s -K verify-PRE_DEPLOY.yaml**
+* X?install python prereqs on all boxes: **$ yum install curl python-httplib2 python-simplejson** (update: including this in bootstrap.yaml, see next command)
+* X?install prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K bootstrap.yaml**
+* Xinstall docker, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
+* Xinstall java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
+* Xinstall timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
+* Xinstall condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a somewhat functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
+* Xverify cleared for launch: **$ ansible-playbook -i inventory -e @group_vars -s -K verify-PRE_DEPLOY.yaml**
+* run new prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
 * pull the trigger: **$ ansible-playbook -i inventory -e @group_vars -s -K deploy-prod.yaml**
 * install and configure cas using our dfc-cas-overlay
 * install postgres databases note that this is optional, the iplant deploy-services will alternately be able to configure these databases:  
@@ -20,7 +21,7 @@ Install procedures
 
 ## Setup databases (if doing this manually, otherwise, skip ahead to the data container)
 
-* add group vars and inventories as expected by db-migrations.yaml
+* add group vars and inventories
 * underneath ansible-vars add inventory.yaml and vars.yaml
 
 Locations for database tars(from group vars):
