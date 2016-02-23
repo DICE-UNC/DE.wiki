@@ -1,0 +1,109 @@
+Install procedures
+
+## Prerequisites
+
+* Create an ansible user on all boxes, select a head node, generate ssh key, distribute public keys, needs sudo on all boxes
+* on ansible head node clone de-ansible into the ansible home dir 
+* in your cloned de-ansible repo, install ansible requirements: **$ ansible-galaxy install --force -r requirements.yaml**
+* create an ansible-vars dir under the ansible home dir to contain platform specific configs and inventories
+* install python prereqs on all boxes: **$ yum install curl python-httplib2 python-simplejson** (update: including this in bootstrap.yaml, see next command)
+* install prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K bootstrap.yaml**
+* install docker, pip, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
+* install java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
+* install timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
+* install condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a somewhat functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
+* verify cleared for launch: **$ ansible-playbook -i inventory -e @group_vars -s -K verify-PRE_DEPLOY.yaml**
+* pull the trigger: **$ ansible-playbook -i inventory -e @group_vars -s -K deploy-prod.yaml**
+* install and configure cas using our dfc-cas-overlay
+* install postgres databases note that this is optional, the iplant deploy-services will alternately be able to configure these databases:  
+**$ yum install http://yum.postgresql.org/9.4/redhat/rhel-6-x86_64/pgdg-centos94-9.4-2.noarch.rpm**
+
+## Setup databases (if doing this manually, otherwise, skip ahead to the data container)
+
+* add group vars and inventories as expected by db-migrations.yaml
+* underneath ansible-vars add inventory.yaml and vars.yaml
+
+Locations for database tars(from group vars):
+
+```
+
+
+
+db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/de-database-schema/database.tar.gz
+jexdb_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/jex-db/jex-db.tar.gz
+metadata_db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/metadata/metadata-db.tar.gz
+notification_db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/notification-db/notification-db.tar.gz
+
+
+```
+
+See also https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/
+
+facepalm commands to run:
+
+based on template
+
+```
+java -jar /tmp/facepalm-standalone.jar -m {{fmode}} {{db_version_flag|default('')}} -h {{curr_db_host}} -p {{curr_db_port}} -d {{curr_db_name}} -U {{curr_db_user}} -A {{curr_db_admin}} {{tgz_flag}}
+
+```
+
+de db
+
+```
+java -jar target/facepalm-standalone.jar -m  init -h dfc-test-vmlab3.edc.renci.org -p 5432 -d de -U de -A postgres database.tar.gz
+
+
+```
+
+
+jex db
+
+```
+java -jar target/facepalm-standalone.jar -m  init -h dfc-test-vmlab3.edc.renci.org -p 5432 -d jex -U jex_user -A postgres jex-db.tar.gz
+
+
+```
+
+
+
+metadata db
+
+```
+java -jar target/facepalm-standalone.jar -m  init -h dfc-test-vmlab3.edc.renci.org -p 5432 -d metadata -U metadata_db -A postgres metadata-db.tar.gz
+
+
+```
+
+
+
+notification db
+
+```
+java -jar target/facepalm-standalone.jar -m  init -h dfc-test-vmlab3.edc.renci.org -p 5432 -d notifications -U notification_user -A postgres notification-db.tar.gz
+
+
+```
+
+## Data Container
+
+Data container work is in a private repo, which we need to formalize (mc), in the meantime, we build our own data container docker image and serve it out of a private docker registry, per this [nice setup instructions](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-docker-registry-on-ubuntu-14-04)
+
+
+
+## Setup back end systems
+
+ansible-playbook -i inventories/your_inventory.yaml -e @group_vars/your_groupvars provision-services-host.yml
+
+* run the systems playbook
+
+```
+ansible-playbook -i inventories/your_inventory.yaml -e @group_vars/your_groupvars systems.yaml
+```
+* run the db-creator playbook to create the users and schema for the various databases
+note: if you're running local tests and are naughtily using passwordless-sudo: add the following line to your db VM's /etc/sudoers:
+
+```
+    %vagrant ALL = (postgres) NOPASSWD: ALL
+```
+
