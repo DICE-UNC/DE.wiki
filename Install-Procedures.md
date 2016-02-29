@@ -91,20 +91,17 @@ java -jar target/facepalm-standalone.jar -m  init -h dfc-test-vmlab3.edc.renci.o
 Data container work is in a private repo, which we need to formalize (mc), in the meantime, we build our own data container docker image and serve it out of a private docker registry, per this [nice setup instructions](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-docker-registry-on-ubuntu-14-04)
 
 
+## Build configs
 
-## Setup back end systems
-
-ansible-playbook -i inventories/your_inventory.yaml -e @group_vars/your_groupvars provision-services-host.yml
-
-* run the systems playbook
+Edit the generate_configs.sh to point to the correct location for variables and inventory files.  This will generate a set of .properties files for each service, typically in the /etc/iplant/de directory like this:
 
 ```
-ansible-playbook -i inventories/your_inventory.yaml -e @group_vars/your_groupvars systems.yaml
-```
-* run the db-creator playbook to create the users and schema for the various databases
-note: if you're running local tests and are naughtily using passwordless-sudo: add the following line to your db VM's /etc/sudoers:
+
+[ansible@dfc-test-vmlab1 de]$ ls
+anon-files.properties          data-info.properties    info-typer.properties     jex.properties       notificationagent.properties  user-preferences.properties
+apps.properties                dewey.properties        iplant-email.properties   kifshare.properties  saved-searches.properties     user-sessions.properties
+clockwork.properties           exim-sender.properties  iplant-groups.properties  metadata.properties  terrain.properties
+condor-log-monitor.properties  infosquito.properties   jexevents.properties      monkey.properties    tree-urls.properties
+
 
 ```
-    %vagrant ALL = (postgres) NOPASSWD: ALL
-```
-
