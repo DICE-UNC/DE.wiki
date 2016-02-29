@@ -105,3 +105,13 @@ condor-log-monitor.properties  infosquito.properties   jexevents.properties     
 
 
 ```
+## Generate Configs
+
+Run the ansible playbook generate-configs.yaml to create the consolidated set of properties and configuration that is to be used in the next step to create the config docker images for each service.  
+
+```
+ansible-playbook -i /home/ansible/ansible-vars/inventory -e @/home/ansible/ansible-vars/group_vars.yaml -s -K -vvvv playbooks/generate-configs.yaml
+
+```
+
+This generates additional configuration information under /etc (e.g. docker-gc/
