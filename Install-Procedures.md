@@ -105,7 +105,7 @@ condor-log-monitor.properties  infosquito.properties   jexevents.properties     
 
 
 ```
-## Generate Configs
+## Generate Configs   NB this needs work
 
 Run the ansible playbook generate-configs.yaml to create the consolidated set of properties and configuration that is to be used in the next step to create the config docker images for each service.  
 
@@ -114,4 +114,12 @@ ansible-playbook -i /home/ansible/ansible-vars/inventory -e @/home/ansible/ansib
 
 ```
 
-This generates additional configuration information under /etc (e.g. docker-gc/
+This generates additional configuration information under /etc (e.g. docker-gc/)
+
+## Generate config containers and push to a docker repo
+
+Once the configs are in place, run the build_config_images.sh to copy the configs into a docker image and push it to a private docker repo.
+
+To set up a private repo consult this link: https://docs.docker.com/registry/deploying/
+
+The script may need to be configured for your particular Docker repo
