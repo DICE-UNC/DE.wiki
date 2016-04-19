@@ -114,6 +114,15 @@ ansible-playbook -i /home/ansible/ansible-vars/inventory -e @/home/ansible/ansib
 
 ```
 
+Then run local services config
+
+```
+
+```
+ansible-playbook -i /home/ansible/ansible-vars/inventory -e @/home/ansible/ansible-vars/group_vars.yaml -s -K -vvvv playbooks/local-services-config.yaml
+
+```
+
 This generates additional configuration information under /etc (e.g. docker-gc/)
 
 ## Generate config containers and push to a docker repo
