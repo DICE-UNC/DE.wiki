@@ -1,17 +1,17 @@
-Install procedures
+# Install procedures
+
+For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the number required will be up to the organization. Some services (jex, condor log monitor, condor) need to run on the same machine but most may be safely run on their own node or on shared hardware. Note that if you intend to run all internal services on one node, you'll want to throw a fair amount of resources at that box. Elasticsearch in particular may require a larger RAM allocation, and Condor will need the CPU, RAM, and disk space (/var) to accommodate the needs of your users.
 
 ## Prerequisites
 
 * Create an ansible user on all boxes, select a head node, generate ssh key, distribute public keys, needs sudo on all boxes
 * on ansible head node clone de-ansible into the ansible home dir 
-* X?in your cloned de-ansible repo, install ansible requirements: **$ ansible-galaxy install --force -r requirements.yaml**
 * create an ansible-vars dir under the ansible home dir to contain platform specific configs and inventories
-* X?install python prereqs on all boxes: **$ yum install curl python-httplib2 python-simplejson** (update: including this in bootstrap.yaml, see next command)
 * X?install prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K bootstrap.yaml**
 * Xinstall docker, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
 * Xinstall java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
 * Xinstall timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
-* Xinstall condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a somewhat functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
+* Xinstall condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
 * Xverify cleared for launch: **$ ansible-playbook -i inventory -e @group_vars -s -K verify-PRE_DEPLOY.yaml**
 * run new prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
 * pull the trigger: **$ ansible-playbook -i inventory -e @group_vars -s -K deploy-prod.yaml**
@@ -27,17 +27,12 @@ Install procedures
 Locations for database tars(from group vars):
 
 ```
-
-
-
 db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/de-database-schema/database.tar.gz
 jexdb_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/jex-db/jex-db.tar.gz
 metadata_db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/metadata/metadata-db.tar.gz
 notification_db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/notification-db/notification-db.tar.gz
 
-
 ```
-
 See also https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/
 
 facepalm commands to run:
