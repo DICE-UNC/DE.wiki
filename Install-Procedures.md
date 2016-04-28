@@ -18,14 +18,14 @@ For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the
 
 ### Other Dependencies
 * install Condor: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/condor.yaml**
-* install and configure cas using our dfc-cas-overlay
+* install and configure cas using our dfc-cas-overlay: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/cas-ldap.yaml**
 
-## Setup databases (if doing this manually, otherwise, skip ahead to the data container)
+### Setup databases (if doing this manually, otherwise, skip ahead to the data container)
 
-* add group vars and inventories
-* underneath ansible-vars add inventory.yaml and vars.yaml
+* install postgres: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/postgres.yaml**
+* create DBs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/db-creator.yaml**
 
-Locations for database tars(from group vars):
+Try your luck with facepalm, but connectivity errors forced us to build it and run it at the command line. Locations for current database tarballs:
 
 ```
 db_targz: https://everdene.iplantcollaborative.org/jenkins/job/databases-dev/lastSuccessfulBuild/artifact/databases/de-database-schema/database.tar.gz
