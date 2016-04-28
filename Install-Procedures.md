@@ -19,8 +19,6 @@ For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the
 ### Other Dependencies
 * install Condor: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/condor.yaml**
 * install and configure cas using our dfc-cas-overlay
-* install postgres databases note that this is optional, the iplant deploy-services will alternately be able to configure these databases:  
-**$ yum install http://yum.postgresql.org/9.4/redhat/rhel-6-x86_64/pgdg-centos94-9.4-2.noarch.rpm**
 
 ## Setup databases (if doing this manually, otherwise, skip ahead to the data container)
 
