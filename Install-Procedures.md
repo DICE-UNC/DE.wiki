@@ -4,9 +4,12 @@ For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the
 
 ## Prerequisites
 
-* Create an ansible user on all boxes, select a head node, generate ssh key, distribute public keys, needs sudo on all boxes
-* on ansible head node clone de-ansible into the ansible home dir 
-* create an ansible-vars dir under the ansible home dir to contain platform specific configs and inventories
+### Ansible Setup
+* Create a privileged Ansible user on all boxes, select a head node, generate ssh key, distribute public keys, grant sudo to Ansible user.
+* on ansible head node, git clone DE/ansible into a local dir 
+* create an ansible-vars dir to contain platform specific configs and inventories
+
+### Server prep
 * install CentOS library prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
 * Xinstall docker, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
 * Xinstall java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
