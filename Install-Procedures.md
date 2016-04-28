@@ -9,7 +9,7 @@ For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the
 
 ### Prerequisite Playbooks
 * install CentOS library prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
-* Xinstall docker, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
+* install docker on "docker-ready" hosts: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/docker.yaml**
 * Xinstall java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
 * Xinstall timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
 * Xinstall condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
