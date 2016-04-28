@@ -11,11 +11,13 @@ For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the
 * install CentOS library prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
 * install docker on "docker-ready" hosts: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/docker.yaml**
 * install openJDK7 on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/java7.yaml**
-* Xinstall timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K timezone.yaml**
-* Xinstall condor work in progress, see [here](https://github.com/DICE-UNC/de-ansible/wiki/Condor-install-and-config-notes) though Don has a functional playbook: **$ ansible-playbook -i inventory -e @group_vars -s -K condor.yaml**
-* Xverify cleared for launch: **$ ansible-playbook -i inventory -e @group_vars -s -K verify-PRE_DEPLOY.yaml**
-* run new prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
-* pull the trigger: **$ ansible-playbook -i inventory -e @group_vars -s -K deploy-prod.yaml**
+* install timezone packages: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/timezone.yaml**
+
+### Deploy Discovery Environment
+* pull the trigger: **$ ansible-playbook -i inventory -e @group_vars -s -K deploy-all.yaml**
+
+### Other Dependencies
+* install Condor: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/condor.yaml**
 * install and configure cas using our dfc-cas-overlay
 * install postgres databases note that this is optional, the iplant deploy-services will alternately be able to configure these databases:  
 **$ yum install http://yum.postgresql.org/9.4/redhat/rhel-6-x86_64/pgdg-centos94-9.4-2.noarch.rpm**
