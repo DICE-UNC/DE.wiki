@@ -2,14 +2,12 @@
 
 For the purposes of this fork of DE, we standardized on CentOS 7 VMs, though the number required will be up to the organization. Some services (jex, condor log monitor, condor) need to run on the same machine but most may be safely run on their own node or on shared hardware. Note that if you intend to run all internal services on one node, you'll want to throw a fair amount of resources at that box. Elasticsearch in particular may require a larger RAM allocation, and Condor will need the CPU, RAM, and disk space (/var) to accommodate the needs of your users.
 
-## Prerequisites
-
 ### Ansible Setup
 * Create a privileged Ansible user on all boxes, select a head node, generate ssh key, distribute public keys, grant sudo to Ansible user.
 * on ansible head node, git clone DE/ansible into a local dir 
 * create an ansible-vars dir to contain platform specific configs and inventories
 
-### Server prep
+### Prerequisite Playbooks
 * install CentOS library prereqs: **$ ansible-playbook -i inventory -e @group_vars -s -K playbooks/prereqs.yaml**
 * Xinstall docker, etc.: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-services-host.yml**
 * Xinstall java on services VM: **$ ansible-playbook -i inventory -e @group_vars -s -K provision-java.yaml**
